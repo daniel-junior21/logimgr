@@ -1,6 +1,7 @@
 package com.logimgr.auth.controller;
 
 import com.logimgr.auth.dto.AuthResponse;
+import com.logimgr.auth.dto.LoginRequest;
 import com.logimgr.auth.dto.RegisterRequest;
 import com.logimgr.auth.service.AuthService;
 import jakarta.validation.Valid;
@@ -17,5 +18,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.ok(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }
