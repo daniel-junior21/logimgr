@@ -17,21 +17,4 @@ public class AuthResponse {
         this.token = token;
         this.user = new UserResponse(user);
     }
-
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class UserResponse {
-        private String id;
-        private String email;
-        private String fullName;
-        private User.UserRole role;
-
-        public UserResponse(User user) {
-            this.id = user.getId();
-            this.email = user.getEmail();
-            this.fullName = user.getFullName();
-            this.role = user.getRole();
-        }
-    }
 }
